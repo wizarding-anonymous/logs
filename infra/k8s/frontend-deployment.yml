@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ved-frontend
+  labels:
+    app: ved-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ved-frontend
+  template:
+    metadata:
+      labels:
+        app: ved-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: ghcr.io/example/ved-frontend:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NEXT_PUBLIC_API_URL
+              value: "https://api.ved.example.com/api"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ved-frontend-svc
+spec:
+  selector:
+    app: ved-frontend
+  ports:
+    - port: 80
+      targetPort: 3000

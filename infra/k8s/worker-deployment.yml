@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ved-worker
+  labels:
+    app: ved-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ved-worker
+  template:
+    metadata:
+      labels:
+        app: ved-worker
+    spec:
+      containers:
+        - name: worker
+          image: ghcr.io/example/ved-api:latest
+          command: ["node", "dist/worker.js"]
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: ved-secrets
+                  key: database_url
+            - name: RABBIT_URL
+              valueFrom:
+                secretKeyRef:
+                  name: ved-secrets
+                  key: rabbit_url
+            - name: OPENSEARCH_URL
+              valueFrom:
+                secretKeyRef:
+                  name: ved-secrets
+                  key: opensearch_url
+            - name: SMTP_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: ved-secrets
+                  key: smtp_host
+            - name: SMTP_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: ved-secrets
+                  key: smtp_port
+            - name: SMTP_FROM
+              valueFrom:
+                secretKeyRef:
+                  name: ved-secrets
+                  key: smtp_from
